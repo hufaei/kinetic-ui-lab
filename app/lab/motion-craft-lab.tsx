@@ -208,8 +208,8 @@ function LabContents() {
 
       <main>
         <ActFrame description="从准确命名到直接操控，先用手感理解界面。" english="FEEL THE INTERFACE" id="feel" number="01" title="感受界面">
-          <CuratedModule section={skillSections[0]}><VocabularyLab /></CuratedModule>
-          <CuratedModule section={skillSections[1]}><MicroInteractionLab /></CuratedModule>
+          <CuratedModule featured section={skillSections[0]}><VocabularyLab /></CuratedModule>
+          <CuratedModule featured section={skillSections[1]}><MicroInteractionLab /></CuratedModule>
           <CuratedModule featured section={skillSections[2]}><PhysicsLab /></CuratedModule>
         </ActFrame>
         <ActFrame description="判断何时该动、哪里有问题，以及怎样达到可交付标准。" english="JUDGE THE MOTION" id="judge" number="02" title="判断动效">

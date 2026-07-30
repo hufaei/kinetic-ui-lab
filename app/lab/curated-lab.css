@@ -54,6 +54,7 @@
 
 .site-shell .hero-primary {
   display: grid;
+  gap: 0;
   grid-template-columns: minmax(230px, 1fr) 64px 82px;
   min-height: 64px;
   padding: 0;
@@ -75,6 +76,7 @@
   font-size: 26px;
   height: 100%;
   place-items: center;
+  width: 100%;
 }
 
 .site-shell .hero-primary > i {
@@ -85,9 +87,10 @@
   font-size: 32px;
   font-style: normal;
   font-weight: 850;
-  justify-content: flex-end;
+  height: 100%;
+  justify-content: center;
   letter-spacing: -.08em;
-  padding-right: 16px;
+  padding-right: 0;
 }
 
 .site-shell .hero-primary > small {
