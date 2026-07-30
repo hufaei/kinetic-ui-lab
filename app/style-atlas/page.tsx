@@ -7,6 +7,8 @@ export const metadata: Metadata = {
     "Explore named interface styles, compare live specimens, tune parameters, and copy React and CSS.",
 };
 
+export const dynamic = "force-static";
+
 export default function StyleAtlasPage() {
   return <StyleAtlas />;
 }

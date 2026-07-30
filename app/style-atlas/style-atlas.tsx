@@ -16,6 +16,7 @@ import {
   type StyleParameters,
   type StylePreset,
 } from "./style-data";
+import { sitePath } from "../site-paths";
 
 type SliderDefinition = {
   key: keyof StyleParameters;
@@ -89,7 +90,7 @@ const termPresetMap: Record<string, string> = {
 
 function SiteMark() {
   return (
-    <a className="atlas-mark" href="/" aria-label="返回 Kinetic UI Lab">
+    <a className="atlas-mark" href={sitePath("/")} aria-label="返回 Kinetic UI Lab">
       <span>K</span>
       <span>I</span>
       <span>L</span>
@@ -100,8 +101,8 @@ function SiteMark() {
 function RouteSwitcher() {
   return (
     <div className="atlas-route-switcher" aria-label="实验室页面">
-      <a href="/">Motion Lab</a>
-      <a data-active="true" href="/style-atlas">
+      <a href={sitePath("/")}>Motion Lab</a>
+      <a data-active="true" href={sitePath("/style-atlas")}>
         Style Atlas
       </a>
     </div>
@@ -622,7 +623,7 @@ function AtlasFooter() {
         <span>NEXT LAB</span>
         <h2>Now make it move.</h2>
       </div>
-      <a href="/">
+      <a href={sitePath("/")}>
         Return to Kinetic UI Lab <span>→</span>
       </a>
     </footer>

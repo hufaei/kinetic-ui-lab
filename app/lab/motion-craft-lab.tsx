@@ -16,6 +16,7 @@ import {
 import { LabProvider, useLab } from "./lab-context";
 import { skillSections, type SkillSection } from "./lab-data";
 import { NewExhibits } from "./new-exhibits";
+import { sitePath } from "../site-paths";
 
 function ActFrame({
   id,
@@ -83,10 +84,10 @@ function SiteMark() {
 function RouteSwitcher({ current = "motion" }: { current?: "motion" | "styles" }) {
   return (
     <div className="route-switcher" aria-label="实验室页面">
-      <a data-active={current === "motion"} href="/">
+      <a data-active={current === "motion"} href={sitePath("/")}>
         Motion Lab
       </a>
-      <a data-active={current === "styles"} href="/style-atlas">
+      <a data-active={current === "styles"} href={sitePath("/style-atlas")}>
         Style Atlas
       </a>
     </div>
@@ -170,7 +171,7 @@ function AtlasInvite() {
         <span>继续探索 / BEYOND MOTION</span>
         <h2>让界面拥有自己的视觉语言。</h2>
       </div>
-      <a className="atlas-cta" href="/style-atlas">
+      <a className="atlas-cta" href={sitePath("/style-atlas")}>
         打开视觉样式图鉴
         <span>10 种样式 · 实时参数 · 一键复制 →</span>
       </a>

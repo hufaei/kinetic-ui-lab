@@ -1,4 +1,10 @@
-# vinext-starter
+# Kinetic UI Lab
+
+一个面向中国用户的交互动效与视觉样式实验室，包含动效词典、微交互、物理手感、设计审查、样式图鉴和可直接操作的新体验。
+
+线上版本发布在：
+
+https://hufaei.github.io/kinetic-ui-lab/
 
 A clean full-stack starter running on
 [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
@@ -14,7 +20,11 @@ Drizzle support.
 npm install
 npm run dev
 npm run build
+npm run build:pages
 ```
+
+`build:pages` 会生成带 `/kinetic-ui-lab` 基础路径的静态站点到
+`dist/client`。推送到 `main` 后，GitHub Actions 会自动发布 GitHub Pages。
 
 This starter does not use `wrangler.jsonc`.
 
