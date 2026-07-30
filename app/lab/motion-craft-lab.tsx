@@ -45,10 +45,23 @@ function SectionFrame({
 function SiteMark() {
   return (
     <a className="site-mark" href="#top" aria-label="返回页面顶部">
-      <span>M</span>
-      <span>C</span>
+      <span>K</span>
+      <span>I</span>
       <span>L</span>
     </a>
+  );
+}
+
+function RouteSwitcher({ current = "motion" }: { current?: "motion" | "styles" }) {
+  return (
+    <div className="route-switcher" aria-label="实验室页面">
+      <a data-active={current === "motion"} href="/">
+        Motion Lab
+      </a>
+      <a data-active={current === "styles"} href="/style-atlas">
+        Style Atlas
+      </a>
+    </div>
   );
 }
 
@@ -70,7 +83,7 @@ function ControlBar() {
         <span className="toggle-track">
           <i />
         </span>
-        <span>Reduced motion</span>
+        <span>Gentle motion</span>
       </label>
       <div className="viewport-label" aria-label="响应式视口" />
     </div>
@@ -84,17 +97,20 @@ function Hero() {
       <div className="hero-copy">
         <div className="hero-kicker">
           <span className="pulse-dot" />
-          DESIGN ENGINEERING FIELD GUIDE
+          INTERFACE BEHAVIOR PLAYGROUND
         </div>
         <h1>
-          MOTION
-          <span>CRAFT</span>
-          LAB
+          KINETIC
+          <span>UI</span>
         </h1>
         <p>
-          八个 skill，一座可操作的界面动效实验室。不是为了“更炫”，而是让每一次反馈、
-          位移和状态变化都有理由。
+          一座可操作的动态界面实验室。研究反馈、位移、弹簧、状态变化与那些让产品
+          “感觉正确”的隐形细节。
         </p>
+        <div className="gentle-explainer">
+          <span>GENTLE MOTION</span>
+          柔和动效会减少大幅位移、旋转与弹跳，同时保留淡入、颜色和必要反馈。
+        </div>
         <div className="hero-actions">
           <a className="hero-primary" href="#vocabulary">
             Enter the lab <span>↓</span>
@@ -139,39 +155,39 @@ function Hero() {
   );
 }
 
-function SkillMap() {
-  const routes = [
-    ["Name an effect", "animation-vocabulary"],
-    ["Design fluid behavior", "apple-design"],
-    ["Polish a component", "emil-design-eng"],
-    ["Find missing motion", "find-animation-opportunities"],
-    ["Audit a whole project", "improve-animations"],
-    ["Review a specific diff", "review-animations"],
-    ["Choose a dependency", "pick-ui-library"],
-    ["Explore directions", "prototype"],
+function AtlasInvite() {
+  const previews = [
+    ["01", "Glassmorphism", "Blur · transparency · bright edge"],
+    ["02", "Soft UI", "Paired shadows · quiet relief"],
+    ["03", "Neo-brutalism", "Hard outline · offset shadow"],
+    ["04", "Editorial", "Type scale · grid · negative space"],
   ];
 
   return (
-    <section className="skill-map" id="skill-map">
+    <section className="skill-map atlas-invite" id="style-atlas-invite">
       <div className="map-heading">
-        <span>WHERE DO I START?</span>
-        <h2>Pick the question.<br />The skill follows.</h2>
+        <span>BEYOND MOTION</span>
+        <h2>Give the surface<br />a visual language.</h2>
       </div>
       <div className="map-grid">
-        {routes.map(([question, skill], index) => (
-          <div key={skill}>
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <strong>{question}</strong>
-            <code>{skill}</code>
+        {previews.map(([number, name, recipe]) => (
+          <div key={name}>
+            <span>{number}</span>
+            <strong>{name}</strong>
+            <code>{recipe}</code>
           </div>
         ))}
       </div>
+      <a className="atlas-cta" href="/style-atlas">
+        Open Visual Style Atlas
+        <span>10 styles · live sliders · copy-ready →</span>
+      </a>
       <div className="closing-line">
         <SiteMark />
         <p>
-          Good motion is not noticed as motion.
+          Good interfaces have behavior.
           <br />
-          It is noticed as confidence.
+          Great ones have a point of view.
         </p>
         <a href="#top">Back to top ↑</a>
       </div>
@@ -186,11 +202,12 @@ function LabContents() {
     <div className="site-shell" data-reduced-motion={reducedMotion}>
       <div className="topbar">
         <SiteMark />
-        <nav aria-label="Skill sections">
+        <RouteSwitcher current="motion" />
+        <nav aria-label="实验室分区">
           {skillSections.map((section) => (
             <a href={`#${section.id}`} key={section.id}>
               <span>{section.number}</span>
-              {section.name.replace("-animations", "")}
+              {section.name}
             </a>
           ))}
         </nav>
@@ -226,7 +243,7 @@ function LabContents() {
         </SectionFrame>
       </main>
 
-      <SkillMap />
+      <AtlasInvite />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./style-atlas/style-atlas.css";
 
 :root {
   --ink: #090b10;
@@ -75,12 +76,39 @@ input {
   background: rgba(9, 11, 16, 0.76);
   border-bottom: 1px solid var(--line);
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
   height: 68px;
   inset: 0 0 auto;
   padding: 0 clamp(18px, 3vw, 48px);
   position: fixed;
   z-index: 100;
+}
+
+.route-switcher {
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: flex;
+  gap: 2px;
+  margin-left: 16px;
+  padding: 3px;
+}
+
+.route-switcher a {
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  min-height: 28px;
+  padding: 9px 10px 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.route-switcher a[data-active="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 800;
 }
 
 .site-mark {
@@ -342,6 +370,25 @@ input {
   line-height: 1.75;
   margin: 0 0 34px;
   max-width: 650px;
+}
+
+.gentle-explainer {
+  border-left: 2px solid var(--blue);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: -12px 0 30px;
+  max-width: 620px;
+  padding: 4px 0 4px 14px;
+}
+
+.gentle-explainer span {
+  color: var(--blue);
+  display: block;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
 }
 
 .hero-actions {
@@ -2835,6 +2882,42 @@ input {
   margin-top: 9px;
 }
 
+.atlas-cta {
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  font-size: clamp(20px, 2.6vw, 36px);
+  font-weight: 760;
+  justify-content: space-between;
+  margin: 28px auto 0;
+  max-width: 1440px;
+  min-height: 92px;
+  padding: 20px 24px;
+  text-decoration: none;
+  transition:
+    background 180ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.atlas-cta span {
+  color: var(--lime);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.atlas-cta:active {
+  transform: scale(0.99);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .atlas-cta:hover {
+    background: #171b25;
+  }
+}
+
 .closing-line {
   align-items: center;
   border-top: 1px solid rgba(9, 11, 16, 0.18);
@@ -2879,7 +2962,7 @@ input {
   }
 
   .topbar {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto auto 1fr auto;
   }
 
   .hero-copy {
@@ -3047,8 +3130,24 @@ input {
   }
 
   .topbar {
+    grid-template-columns: auto 1fr auto;
     height: 62px;
     padding: 0 14px;
+  }
+
+  .topbar > .route-switcher {
+    justify-self: center;
+    margin-left: 0;
+  }
+
+  .topbar > .route-switcher a {
+    min-height: 30px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .topbar > .global-controls {
+    grid-column: 3;
   }
 
   .global-controls {
@@ -3073,7 +3172,7 @@ input {
   }
 
   .viewport-label {
-    padding-left: 8px;
+    display: none;
   }
 
   .hero {
@@ -3110,6 +3209,11 @@ input {
   .hero-copy > p {
     font-size: 14px;
     line-height: 1.7;
+  }
+
+  .gentle-explainer {
+    font-size: 10px;
+    margin-top: -16px;
   }
 
   .hero-actions {
@@ -3369,6 +3473,13 @@ input {
 
   .map-grid > div {
     min-height: 124px;
+  }
+
+  .atlas-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+    min-height: 112px;
   }
 
   .closing-line {

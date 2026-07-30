@@ -32,8 +32,8 @@ export const skillSections: SkillSection[] = [
   {
     id: "vocabulary",
     number: "01",
-    name: "animation-vocabulary",
-    eyebrow: "Name what you feel",
+    name: "Motion Dictionary",
+    eyebrow: "动效词典 · Name what you feel",
     description:
       "把模糊的视觉感受，翻译成设计师与工程师都能执行的准确动效术语。",
     accent: "lime",
@@ -41,8 +41,8 @@ export const skillSections: SkillSection[] = [
   {
     id: "craft",
     number: "02",
-    name: "emil-design-eng",
-    eyebrow: "Invisible details compound",
+    name: "Micro Interactions",
+    eyebrow: "微交互 · Invisible details compound",
     description:
       "六个微交互练习：按压、锚点、提示、Toast、错峰入场与长按确认。",
     accent: "coral",
@@ -50,8 +50,8 @@ export const skillSections: SkillSection[] = [
   {
     id: "physics",
     number: "03",
-    name: "apple-design",
-    eyebrow: "Motion you can interrupt",
+    name: "Physics Playground",
+    eyebrow: "物理手感 · Motion you can interrupt",
     description:
       "直接操控、释放速度、边界阻尼和可重新抓取，让界面从动画变成行为。",
     accent: "blue",
@@ -59,8 +59,8 @@ export const skillSections: SkillSection[] = [
   {
     id: "opportunities",
     number: "04",
-    name: "find-animation-opportunities",
-    eyebrow: "Restraint is a feature",
+    name: "Motion or No Motion",
+    eyebrow: "该不该动 · Restraint is a feature",
     description:
       "不是哪里都加动画。先通过频率、目的、速度和功能四道门。",
     accent: "lime",
@@ -68,8 +68,8 @@ export const skillSections: SkillSection[] = [
   {
     id: "audit",
     number: "05",
-    name: "improve-animations",
-    eyebrow: "Audit before polish",
+    name: "Motion Health",
+    eyebrow: "动效诊断 · Audit before polish",
     description:
       "从整个项目中找到最高杠杆的动效问题，并生成可直接执行的整改计划。",
     accent: "coral",
@@ -77,8 +77,8 @@ export const skillSections: SkillSection[] = [
   {
     id: "review",
     number: "06",
-    name: "review-animations",
-    eyebrow: "Approval is earned",
+    name: "Before & After",
+    eyebrow: "前后对比 · Approval is earned",
     description:
       "把常见错误放进同一舞台：错误缓动、错误缩放、错误锚点和错误属性。",
     accent: "blue",
@@ -86,8 +86,8 @@ export const skillSections: SkillSection[] = [
   {
     id: "libraries",
     number: "07",
-    name: "pick-ui-library",
-    eyebrow: "One clear recommendation",
+    name: "Tool Drawer",
+    eyebrow: "工具选择 · One clear recommendation",
     description:
       "先识别任务，再给出一个明确、成熟且适合当前场景的前端库。",
     accent: "lime",
@@ -95,8 +95,8 @@ export const skillSections: SkillSection[] = [
   {
     id: "prototype",
     number: "08",
-    name: "prototype",
-    eyebrow: "Diverge before you decide",
+    name: "Variant Studio",
+    eyebrow: "方案探索 · Diverge before you decide",
     description:
       "同一个危险操作，探索 Quiet、Physical、Explicit 三个真正不同的方向。",
     accent: "coral",

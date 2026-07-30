@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Motion Craft Lab",
+  title: "Kinetic UI Lab",
   description:
-    "A live field guide to purposeful interface motion, fluid interaction, and design-engineering craft.",
+    "An interactive laboratory for purposeful motion, visual styles, and interface craft.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
