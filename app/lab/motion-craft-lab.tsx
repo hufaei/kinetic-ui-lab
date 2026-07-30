@@ -15,30 +15,58 @@ import {
 } from "./craft-demos";
 import { LabProvider, useLab } from "./lab-context";
 import { skillSections, type SkillSection } from "./lab-data";
+import { NewExhibits } from "./new-exhibits";
 
-function SectionFrame({
-  section,
+function ActFrame({
+  id,
+  number,
+  title,
+  english,
+  description,
   children,
 }: {
-  section: SkillSection;
+  id: string;
+  number: string;
+  title: string;
+  english: string;
+  description: string;
   children: ReactNode;
 }) {
   return (
-    <section
-      className="lab-section"
-      data-accent={section.accent}
-      id={section.id}
-    >
-      <header className="section-heading">
-        <div className="section-number">{section.number}</div>
-        <div className="section-title">
-          <span>{section.eyebrow}</span>
-          <h2>{section.name}</h2>
+    <section className="curated-act" id={id}>
+      <header className="curated-act-heading">
+        <span>{number}</span>
+        <div>
+          <h2>{title}</h2>
+          <strong>{english}</strong>
         </div>
-        <p>{section.description}</p>
+        <p>{description}</p>
+      </header>
+      <div className="curated-act-body">{children}</div>
+    </section>
+  );
+}
+
+function CuratedModule({
+  section,
+  children,
+  featured = false,
+}: {
+  section: SkillSection;
+  children: ReactNode;
+  featured?: boolean;
+}) {
+  return (
+    <article className="curated-module" data-featured={featured}>
+      <header>
+        <span>{section.number}</span>
+        <div>
+          <h3>{section.eyebrow.split("·")[0].trim()}</h3>
+          <small>{section.name}</small>
+        </div>
       </header>
       <div className="section-body">{children}</div>
-    </section>
+    </article>
   );
 }
 
@@ -72,7 +100,7 @@ function ControlBar() {
     <div className="global-controls">
       <button className="replay-control" onClick={replayAll} type="button">
         <span>↻</span>
-        Replay all
+        重播全部
       </button>
       <label className="motion-toggle">
         <input
@@ -83,7 +111,7 @@ function ControlBar() {
         <span className="toggle-track">
           <i />
         </span>
-        <span>Gentle motion</span>
+        <span>柔和动效</span>
       </label>
       <div className="viewport-label" aria-label="响应式视口" />
     </div>
@@ -104,21 +132,15 @@ function Hero() {
           <span>UI</span>
         </h1>
         <p>
-          一座可操作的动态界面实验室。研究反馈、位移、弹簧、状态变化与那些让产品
-          “感觉正确”的隐形细节。
+          亲手触碰动效、物理手感与视觉语言，理解界面为什么会“感觉正确”。
         </p>
-        <div className="gentle-explainer">
-          <span>GENTLE MOTION</span>
-          柔和动效会减少大幅位移、旋转与弹跳，同时保留淡入、颜色和必要反馈。
-        </div>
         <div className="hero-actions">
-          <a className="hero-primary" href="#vocabulary">
-            Enter the lab <span>↓</span>
+          <a className="hero-primary" href="#feel">
+            <strong>进入实验室</strong>
+            <span>↓</span>
+            <i>12</i>
+            <small aria-hidden="true" />
           </a>
-          <span className="hero-note">
-            <strong>08</strong>
-            LIVE EXPERIMENTS
-          </span>
         </div>
       </div>
 
@@ -137,59 +159,29 @@ function Hero() {
         <div className="orbit-chip chip-c">ORIGIN</div>
       </div>
 
-      <div className="hero-footer">
-        <div>
-          <span>PHILOSOPHY</span>
-          <strong>Purpose before decoration.</strong>
-        </div>
-        <div>
-          <span>DEFAULT</span>
-          <strong>Fast response. Quiet finish.</strong>
-        </div>
-        <div>
-          <span>ACCESSIBILITY</span>
-          <strong>Motion adapts, feedback remains.</strong>
-        </div>
-      </div>
     </header>
   );
 }
 
 function AtlasInvite() {
-  const previews = [
-    ["01", "Glassmorphism", "Blur · transparency · bright edge"],
-    ["02", "Soft UI", "Paired shadows · quiet relief"],
-    ["03", "Neo-brutalism", "Hard outline · offset shadow"],
-    ["04", "Editorial", "Type scale · grid · negative space"],
-  ];
-
   return (
     <section className="skill-map atlas-invite" id="style-atlas-invite">
       <div className="map-heading">
-        <span>BEYOND MOTION</span>
-        <h2>Give the surface<br />a visual language.</h2>
-      </div>
-      <div className="map-grid">
-        {previews.map(([number, name, recipe]) => (
-          <div key={name}>
-            <span>{number}</span>
-            <strong>{name}</strong>
-            <code>{recipe}</code>
-          </div>
-        ))}
+        <span>继续探索 / BEYOND MOTION</span>
+        <h2>让界面拥有自己的视觉语言。</h2>
       </div>
       <a className="atlas-cta" href="/style-atlas">
-        Open Visual Style Atlas
-        <span>10 styles · live sliders · copy-ready →</span>
+        打开视觉样式图鉴
+        <span>10 种样式 · 实时参数 · 一键复制 →</span>
       </a>
       <div className="closing-line">
         <SiteMark />
         <p>
-          Good interfaces have behavior.
+          好界面拥有行为。
           <br />
-          Great ones have a point of view.
+          好设计拥有立场。
         </p>
-        <a href="#top">Back to top ↑</a>
+        <a href="#top">返回顶部 ↑</a>
       </div>
     </section>
   );
@@ -204,12 +196,10 @@ function LabContents() {
         <SiteMark />
         <RouteSwitcher current="motion" />
         <nav aria-label="实验室分区">
-          {skillSections.map((section) => (
-            <a href={`#${section.id}`} key={section.id}>
-              <span>{section.number}</span>
-              {section.name}
-            </a>
-          ))}
+          <a href="#feel"><span>01</span>感受</a>
+          <a href="#judge"><span>02</span>判断</a>
+          <a href="#build"><span>03</span>构建</a>
+          <a href="#new-encounters"><span>04</span>新体验</a>
         </nav>
         <ControlBar />
       </div>
@@ -217,30 +207,23 @@ function LabContents() {
       <Hero />
 
       <main>
-        <SectionFrame section={skillSections[0]}>
-          <VocabularyLab />
-        </SectionFrame>
-        <SectionFrame section={skillSections[1]}>
-          <MicroInteractionLab />
-        </SectionFrame>
-        <SectionFrame section={skillSections[2]}>
-          <PhysicsLab />
-        </SectionFrame>
-        <SectionFrame section={skillSections[3]}>
-          <OpportunityGate />
-        </SectionFrame>
-        <SectionFrame section={skillSections[4]}>
-          <AuditLab />
-        </SectionFrame>
-        <SectionFrame section={skillSections[5]}>
-          <ReviewBench />
-        </SectionFrame>
-        <SectionFrame section={skillSections[6]}>
-          <LibraryPicker />
-        </SectionFrame>
-        <SectionFrame section={skillSections[7]}>
-          <PrototypePicker />
-        </SectionFrame>
+        <ActFrame description="从准确命名到直接操控，先用手感理解界面。" english="FEEL THE INTERFACE" id="feel" number="01" title="感受界面">
+          <CuratedModule section={skillSections[0]}><VocabularyLab /></CuratedModule>
+          <CuratedModule section={skillSections[1]}><MicroInteractionLab /></CuratedModule>
+          <CuratedModule featured section={skillSections[2]}><PhysicsLab /></CuratedModule>
+        </ActFrame>
+        <ActFrame description="判断何时该动、哪里有问题，以及怎样达到可交付标准。" english="JUDGE THE MOTION" id="judge" number="02" title="判断动效">
+          <CuratedModule section={skillSections[3]}><OpportunityGate /></CuratedModule>
+          <CuratedModule section={skillSections[4]}><AuditLab /></CuratedModule>
+          <CuratedModule featured section={skillSections[5]}><ReviewBench /></CuratedModule>
+        </ActFrame>
+        <ActFrame description="选择合适工具，再探索真正不同的设计方向。" english="BUILD A DIRECTION" id="build" number="03" title="构建设计">
+          <CuratedModule section={skillSections[6]}><LibraryPicker /></CuratedModule>
+          <CuratedModule featured section={skillSections[7]}><PrototypePicker /></CuratedModule>
+        </ActFrame>
+        <ActFrame description="四个可以直接触摸、拖动和改变状态的新展品。" english="NEW ENCOUNTERS" id="new-encounters" number="04" title="新体验">
+          <NewExhibits />
+        </ActFrame>
       </main>
 
       <AtlasInvite />

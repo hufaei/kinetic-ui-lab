@@ -56,7 +56,7 @@ function VocabularyVisual({
   if (demo === "stagger") {
     return (
       <div className="vocab-visual stagger-visual" key={animationKey}>
-        {["Purpose", "Timing", "Origin", "Restraint"].map((item) => (
+        {["目的", "节奏", "锚点", "克制"].map((item) => (
           <div className="stagger-row" key={item}>
             <span />
             {item}
@@ -73,8 +73,8 @@ function VocabularyVisual({
         <div className="shared-card">
           <span>A</span>
           <div>
-            <strong>One object</strong>
-            <small>Two spatial states</small>
+            <strong>同一个对象</strong>
+            <small>两个空间状态</small>
           </div>
         </div>
       </div>
@@ -182,7 +182,7 @@ export function MicroInteractionLab() {
           <strong>PRESS FEEDBACK</strong>
         </div>
         <button className="press-demo-button" type="button">
-          Press me <span>↗</span>
+          按一下 <span>↗</span>
         </button>
         <p>scale(0.97) · 140ms ease-out</p>
       </article>
@@ -199,11 +199,11 @@ export function MicroInteractionLab() {
             onClick={() => setPopoverOpen((value) => !value)}
             type="button"
           >
-            New layer <span>+</span>
+            新建图层 <span>+</span>
           </button>
           <div className="demo-popover" data-open={popoverOpen}>
-            <strong>Grows from here.</strong>
-            <span>The trigger defines the origin.</span>
+            <strong>从这里展开。</strong>
+            <span>触发器决定动画锚点。</span>
           </div>
         </div>
         <p>scale(0.95) · anchored transform-origin</p>
@@ -215,7 +215,7 @@ export function MicroInteractionLab() {
           <strong>TOOLTIP SEQUENCE</strong>
         </div>
         <div className="tooltip-row">
-          {["Move", "Share", "Archive"].map((item) => (
+          {["移动", "分享", "归档"].map((item) => (
             <div className="tooltip-anchor" key={item}>
               <button
                 aria-label={item}
@@ -225,7 +225,7 @@ export function MicroInteractionLab() {
                 onMouseLeave={() => setTooltip(null)}
                 type="button"
               >
-                {item === "Move" ? "↗" : item === "Share" ? "⌁" : "□"}
+                {item === "移动" ? "↗" : item === "分享" ? "⌁" : "□"}
               </button>
               <span className="demo-tooltip" data-open={tooltip === item}>
                 {item}
@@ -233,7 +233,7 @@ export function MicroInteractionLab() {
             </div>
           ))}
         </div>
-        <p>First hover waits; adjacent intent responds</p>
+        <p>首次悬停会等待；相邻操作会快速响应</p>
       </article>
 
       <article className="micro-card toast-card">
@@ -246,13 +246,13 @@ export function MicroInteractionLab() {
           onClick={() => setToastVisible(true)}
           type="button"
         >
-          Send update
+          发布更新
         </button>
         <div className="demo-toast" data-visible={toastVisible}>
           <span className="toast-dot">✓</span>
           <div>
-            <strong>Changes published</strong>
-            <small>Just now</small>
+            <strong>更改已发布</strong>
+            <small>刚刚</small>
           </div>
           <button
             aria-label="关闭通知"
@@ -262,7 +262,7 @@ export function MicroInteractionLab() {
             ×
           </button>
         </div>
-        <p>Transitions retarget; keyframes restart</p>
+        <p>Transition 会重新指向；Keyframes 会从头开始</p>
       </article>
 
       <article className="micro-card">
@@ -275,11 +275,11 @@ export function MicroInteractionLab() {
           key={`${listReplay}-${replayToken}`}
           aria-live="polite"
         >
-          {["Motion audit", "Review pass", "Ship decision"].map((item) => (
+          {["动效审查", "复核通过", "发布决定"].map((item) => (
             <div className="mini-list-row" key={item}>
               <span />
               {item}
-              <small>READY</small>
+              <small>就绪</small>
             </div>
           ))}
         </div>
@@ -288,7 +288,7 @@ export function MicroInteractionLab() {
           onClick={() => setListReplay((value) => value + 1)}
           type="button"
         >
-          Replay 45ms cascade ↻
+          重播 45ms 级联 ↻
         </button>
       </article>
 
@@ -311,7 +311,7 @@ export function MicroInteractionLab() {
         >
           <span className="hold-fill" />
           <span className="hold-label">
-            {holdState === "done" ? "Confirmed" : "Hold to clear"}
+            {holdState === "done" ? "已确认" : "长按清除"}
           </span>
         </button>
         <button
@@ -319,7 +319,7 @@ export function MicroInteractionLab() {
           onClick={() => setHoldState("idle")}
           type="button"
         >
-          Reset
+          重置
         </button>
         <p>1.6s intent · 180ms release</p>
       </article>

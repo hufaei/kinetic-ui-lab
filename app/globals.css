@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./style-atlas/style-atlas.css";
+@import "./lab/curated-lab.css";
 
 :root {
   --ink: #090b10;
