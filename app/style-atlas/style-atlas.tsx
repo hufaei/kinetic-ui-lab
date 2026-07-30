@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -14,7 +15,6 @@ import {
   type StyleCategory,
   type StyleParameters,
   type StylePreset,
-  type StyleTerm,
 } from "./style-data";
 
 type SliderDefinition = {
@@ -74,6 +74,19 @@ const categories: Array<{ id: "all" | StyleCategory; label: string }> = [
   { id: "texture", label: "Texture" },
 ];
 
+const termPresetMap: Record<string, string> = {
+  glassmorphism: "frosted-glass",
+  "liquid-glass": "liquid-glass",
+  neumorphism: "soft-ui-raised",
+  claymorphism: "clay-card",
+  skeuomorphism: "soft-ui-raised",
+  "neo-brutalism": "neo-brutal-card",
+  "bento-grid": "editorial-card",
+  "aurora-gradient": "aurora-panel",
+  "grain-texture": "grain-poster",
+  "editorial-minimalism": "editorial-card",
+};
+
 function SiteMark() {
   return (
     <a className="atlas-mark" href="/" aria-label="返回 Kinetic UI Lab">
@@ -130,89 +143,6 @@ function StyleSymbol({ type }: { type: string }) {
       <span>24</span>
       <i />
     </div>
-  );
-}
-
-function SpecimenCard({
-  term,
-  neutral = false,
-}: {
-  term: StyleTerm;
-  neutral?: boolean;
-}) {
-  return (
-    <article
-      className={`atlas-specimen-card ${neutral ? "is-neutral" : `specimen-${term.specimen}`}`}
-    >
-      <div className="specimen-card-top">
-        <span>{neutral ? "BASELINE" : term.name.toUpperCase()}</span>
-        <span>LIVE</span>
-      </div>
-      <StyleSymbol type={neutral ? "neutral" : term.specimen} />
-      <h3>
-        {term.specimen === "editorial"
-          ? "The shape of an idea."
-          : term.specimen === "bento"
-            ? "Workspace overview"
-            : "Focus surface"}
-      </h3>
-      <p>
-        {neutral
-          ? "A functional component with no deliberate visual language."
-          : term.definition}
-      </p>
-      <button type="button">{neutral ? "Open" : "Explore style"}</button>
-    </article>
-  );
-}
-
-function TermSection({ term, index }: { term: StyleTerm; index: number }) {
-  return (
-    <section className="term-section" id={term.id}>
-      <header className="term-heading">
-        <span>{String(index + 1).padStart(2, "0")}</span>
-        <div>
-          <small>{term.category.toUpperCase()} SYSTEM</small>
-          <h2>{term.name}</h2>
-          <strong>{term.chinese}</strong>
-        </div>
-        <p>{term.definition}</p>
-      </header>
-
-      <div className="specimen-comparison">
-        <div className="specimen-column">
-          <span className="specimen-label">NEUTRAL</span>
-          <div className="specimen-canvas neutral-canvas">
-            <SpecimenCard neutral term={term} />
-          </div>
-        </div>
-        <div className="specimen-column">
-          <span className="specimen-label">STYLED</span>
-          <div className={`specimen-canvas canvas-${term.specimen}`}>
-            <SpecimenCard term={term} />
-          </div>
-        </div>
-      </div>
-
-      <div className="term-guidance">
-        <div className="recipe-list">
-          <span>VISUAL RECIPE</span>
-          <div>
-            {term.recipe.map((item) => (
-              <small key={item}>{item}</small>
-            ))}
-          </div>
-        </div>
-        <div>
-          <span>USE WHEN</span>
-          <p>{term.useWhen}</p>
-        </div>
-        <div>
-          <span>AVOID WHEN</span>
-          <p>{term.avoidWhen}</p>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -338,48 +268,13 @@ function LiveStyleCard({
   );
 }
 
-function CodePanel({
-  componentCode,
-  cssCode,
-  activeTab,
-  setActiveTab,
+function StylePlayground({
+  presetId,
+  onPresetChange,
 }: {
-  componentCode: string;
-  cssCode: string;
-  activeTab: "component" | "css";
-  setActiveTab: (tab: "component" | "css") => void;
+  presetId: string;
+  onPresetChange: (presetId: string) => void;
 }) {
-  return (
-    <div className="atlas-code-panel">
-      <div className="code-tabs" role="tablist" aria-label="生成代码">
-        <button
-          aria-selected={activeTab === "component"}
-          data-active={activeTab === "component"}
-          onClick={() => setActiveTab("component")}
-          role="tab"
-          type="button"
-        >
-          Component
-        </button>
-        <button
-          aria-selected={activeTab === "css"}
-          data-active={activeTab === "css"}
-          onClick={() => setActiveTab("css")}
-          role="tab"
-          type="button"
-        >
-          CSS
-        </button>
-      </div>
-      <pre>
-        <code>{activeTab === "component" ? componentCode : cssCode}</code>
-      </pre>
-    </div>
-  );
-}
-
-function StylePlayground() {
-  const [presetId, setPresetId] = useState(stylePresets[0].id);
   const selectedPreset =
     stylePresets.find((preset) => preset.id === presetId) ?? stylePresets[0];
   const [values, setValues] = useState<StyleParameters>(
@@ -387,7 +282,6 @@ function StylePlayground() {
   );
   const [customized, setCustomized] = useState(false);
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
-  const [codeTab, setCodeTab] = useState<"component" | "css">("component");
   const [copyStatus, setCopyStatus] = useState<
     "idle" | "component" | "css" | "failed"
   >("idle");
@@ -406,8 +300,14 @@ function StylePlayground() {
     [selectedPreset, values],
   );
 
+  useEffect(() => {
+    setValues(selectedPreset.parameters);
+    setCustomized(false);
+    setCopyStatus("idle");
+  }, [selectedPreset]);
+
   function selectPreset(preset: StylePreset) {
-    setPresetId(preset.id);
+    onPresetChange(preset.id);
     setValues(preset.parameters);
     setCustomized(false);
     setCopyStatus("idle");
@@ -432,7 +332,6 @@ function StylePlayground() {
       setCopyStatus(kind);
       copyTimer.current = setTimeout(() => setCopyStatus("idle"), 1500);
     } catch {
-      setCodeTab(kind);
       setCopyStatus("failed");
     }
   }
@@ -445,7 +344,7 @@ function StylePlayground() {
           <h2>Style Playground</h2>
         </div>
         <p>
-          选择模板，再用 Range Slider 调整参数。预览、React 组件和 CSS 会保持同步。
+          选择模板，调整材料和形状，然后直接复制当前结果。
         </p>
       </header>
 
@@ -524,38 +423,30 @@ function StylePlayground() {
               above the material effect.
             </div>
           )}
+          <div className="parameter-copy-actions">
+            <div>
+              <span>EXPORT CURRENT STYLE</span>
+              <p aria-live="polite">
+                {copyStatus === "component"
+                  ? "React component copied."
+                  : copyStatus === "css"
+                    ? "CSS copied."
+                    : copyStatus === "failed"
+                      ? "Copy unavailable — please allow clipboard access and try again."
+                      : "Ready to paste into your project."}
+              </p>
+            </div>
+            <div>
+              <button onClick={() => copy("component")} type="button">
+                {copyStatus === "component" ? "Copied" : "Copy component"}
+              </button>
+              <button onClick={() => copy("css")} type="button">
+                {copyStatus === "css" ? "Copied" : "Copy CSS"}
+              </button>
+            </div>
+          </div>
         </aside>
       </div>
-
-      <div className="copy-toolbar">
-        <div>
-          <span>EXPORT CURRENT STYLE</span>
-          <p aria-live="polite">
-            {copyStatus === "component"
-              ? "React component copied."
-              : copyStatus === "css"
-                ? "CSS copied."
-                : copyStatus === "failed"
-                  ? "Copy failed — select the code manually."
-                  : "Dependency-free component + generated CSS."}
-          </p>
-        </div>
-        <div>
-          <button onClick={() => copy("component")} type="button">
-            {copyStatus === "component" ? "Copied" : "Copy component"}
-          </button>
-          <button onClick={() => copy("css")} type="button">
-            {copyStatus === "css" ? "Copied" : "Copy CSS"}
-          </button>
-        </div>
-      </div>
-
-      <CodePanel
-        activeTab={codeTab}
-        componentCode={componentCode}
-        cssCode={cssCode}
-        setActiveTab={setCodeTab}
-      />
     </section>
   );
 }
@@ -579,7 +470,7 @@ function ComparisonStudio() {
       <header>
         <span>SAME COMPONENT · SIX DIRECTIONS</span>
         <h2>Comparison Studio</h2>
-        <p>切换必须瞬时完成。比较样式时，动效本身只会干扰判断。</p>
+        <p>相同结构，快速比较不同视觉性格。</p>
       </header>
       <div className="studio-tabs" role="tablist" aria-label="样式方向">
         {comparisonStyles.map((item) => (
@@ -622,38 +513,60 @@ function AtlasHero() {
   return (
     <header className="atlas-hero" id="atlas-top">
       <div className="atlas-hero-grid" />
-      <div className="atlas-kicker">
-        <span />
-        NAMED STYLES · EDITABLE RECIPES
-      </div>
-      <h1>
-        VISUAL
-        <span>STYLE</span>
-        ATLAS
-      </h1>
-      <p>
-        把“我想要那种玻璃感”变成准确的专业术语、真实组件和可复制的 CSS。
-        先选一种视觉语言，再调整它的材料、深度、形状和对比。
-      </p>
-      <a href="#playground">
-        Open playground <span>↓</span>
-      </a>
-      <div className="atlas-status-strip">
-        <div><strong>10</strong><span>NAMED STYLES</span></div>
-        <div><strong>08</strong><span>LIVE PRESETS</span></div>
-        <div><strong>15</strong><span>EDITABLE PARAMS</span></div>
-        <div><strong>02</strong><span>COPY OUTPUTS</span></div>
+      <div className="atlas-hero-layout">
+        <div className="atlas-hero-copy">
+          <div className="atlas-kicker">
+            <span />
+            NAMED STYLES · EDITABLE RECIPES
+          </div>
+          <h1>
+            VISUAL
+            <span>STYLE</span>
+          </h1>
+          <p>
+            把模糊的“玻璃感”“柔软感”变成准确术语、可调组件和一键可用的样式。
+          </p>
+          <div className="atlas-hero-actions">
+            <a href="#playground">
+              Open playground <span>↓</span>
+            </a>
+            <div className="atlas-capabilities" aria-label="Atlas capabilities">
+              <span>10 styles</span>
+              <span>8 presets</span>
+              <span>Copy ready</span>
+            </div>
+          </div>
+        </div>
+        <div className="atlas-hero-specimens" aria-label="Representative style specimens">
+          <article className="hero-specimen hero-specimen-glass">
+            <span>01 · MATERIAL</span>
+            <div><strong>Glass</strong><i>24</i></div>
+            <small>Backdrop blur · translucent edge</small>
+          </article>
+          <article className="hero-specimen hero-specimen-brutal">
+            <span>02 · GRAPHIC</span>
+            <div><strong>Neo-brutal</strong><i>↗</i></div>
+            <small>Hard shadow · loud structure</small>
+          </article>
+          <article className="hero-specimen hero-specimen-editorial">
+            <span>03 · TYPE</span>
+            <div><strong>Editorial</strong><i>Aa</i></div>
+            <small>Hierarchy · rhythm · negative space</small>
+          </article>
+        </div>
       </div>
     </header>
   );
 }
 
-function AtlasIndex({
+function AtlasDirectory({
   filter,
   setFilter,
+  onSelect,
 }: {
   filter: "all" | StyleCategory;
   setFilter: (filter: "all" | StyleCategory) => void;
+  onSelect: (presetId: string) => void;
 }) {
   const visible =
     filter === "all"
@@ -661,26 +574,40 @@ function AtlasIndex({
       : styleTerms.filter((term) => term.category === filter);
 
   return (
-    <section className="atlas-index">
-      <div className="category-filter">
-        {categories.map((category) => (
+    <section className="atlas-directory">
+      <header className="directory-heading">
+        <div>
+          <span>STYLE DIRECTORY</span>
+          <h2>Choose a visual language.</h2>
+        </div>
+        <div className="category-filter">
+          {categories.map((category) => (
+            <button
+              data-active={filter === category.id}
+              key={category.id}
+              onClick={() => setFilter(category.id)}
+              type="button"
+            >
+              {category.label}
+            </button>
+          ))}
+        </div>
+      </header>
+      <div className="style-directory-grid">
+        {visible.map((term, index) => (
           <button
-            data-active={filter === category.id}
-            key={category.id}
-            onClick={() => setFilter(category.id)}
+            className={`style-directory-card directory-${term.specimen}`}
+            key={term.id}
+            onClick={() => onSelect(termPresetMap[term.id])}
             type="button"
           >
-            {category.label}
-          </button>
-        ))}
-      </div>
-      <div className="term-index-grid">
-        {visible.map((term, index) => (
-          <a href={`#${term.id}`} key={term.id}>
             <span>{String(index + 1).padStart(2, "0")}</span>
+            <StyleSymbol type={term.specimen} />
             <strong>{term.name}</strong>
             <small>{term.chinese}</small>
-          </a>
+            <p>{term.useWhen}</p>
+            <i>Try this style ↘</i>
+          </button>
         ))}
       </div>
     </section>
@@ -704,6 +631,12 @@ function AtlasFooter() {
 
 export function StyleAtlas() {
   const [filter, setFilter] = useState<"all" | StyleCategory>("all");
+  const [presetId, setPresetId] = useState(stylePresets[0].id);
+
+  function selectFromDirectory(nextPresetId: string) {
+    setPresetId(nextPresetId);
+    document.getElementById("playground")?.scrollIntoView({ block: "start" });
+  }
 
   return (
     <div className="style-atlas-page">
@@ -716,13 +649,15 @@ export function StyleAtlas() {
       </div>
       <AtlasHero />
       <main>
-        <AtlasIndex filter={filter} setFilter={setFilter} />
-        <div className="term-sections">
-          {styleTerms.map((term, index) => (
-            <TermSection index={index} key={term.id} term={term} />
-          ))}
-        </div>
-        <StylePlayground />
+        <AtlasDirectory
+          filter={filter}
+          onSelect={selectFromDirectory}
+          setFilter={setFilter}
+        />
+        <StylePlayground
+          onPresetChange={setPresetId}
+          presetId={presetId}
+        />
         <ComparisonStudio />
       </main>
       <AtlasFooter />
